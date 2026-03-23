@@ -1,0 +1,410 @@
+.resultsPage {
+  min-height: calc(100vh - 72px);
+  padding: 64px 18px 80px;
+  display: grid;
+  place-items: start center;
+
+  background: radial-gradient(
+      900px 500px at 50% 20%,
+      rgba(255, 255, 255, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      700px 450px at 30% 70%,
+      rgba(255, 255, 255, 0.05),
+      transparent 65%
+    ),
+    #0b0f14;
+  color: #e9eef5;
+}
+
+.resultsContainer {
+  width: min(980px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.resultsTitle {
+  margin: 0 0 18px;
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  line-height: 1.02;
+  color: #e9eef5;
+}
+
+/* MAIN CHANGE: remove the “one big boxed card” look */
+.resultsCard {
+  width: min(860px, 100%);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.resultHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.movieTitle {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #e9eef5;
+}
+
+.movieYear {
+  font-size: 20px;
+  color: rgba(233, 238, 245, 0.6);
+  font-weight: 500;
+}
+
+.resultMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.metaItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.metaLabel {
+  font-size: 14px;
+  color: rgba(233, 238, 245, 0.6);
+  font-weight: 500;
+}
+
+.metaValue {
+  font-size: 14px;
+  color: #e9eef5;
+  font-weight: 600;
+}
+
+.ratingsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.ratingCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ratingLabel {
+  font-size: 13px;
+  color: rgba(233, 238, 245, 0.6);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ratingValue {
+  font-size: 36px;
+  font-weight: 800;
+  color: #e9eef5;
+  line-height: 1;
+}
+
+.ratingMax {
+  font-size: 14px;
+  color: rgba(233, 238, 245, 0.5);
+}
+
+.backButton {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(233, 238, 245, 0.9);
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease,
+    border-color 0.12s ease;
+}
+
+.backButton:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.backButton:active {
+  transform: translateY(0px);
+}
+
+.resultsEmpty {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.resultsEmpty h2 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 800;
+  color: #e9eef5;
+}
+
+.resultsEmpty p {
+  margin: 0 0 32px;
+  font-size: 16px;
+  color: rgba(233, 238, 245, 0.6);
+}
+
+.resultsEmpty .backButton {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.extractedCount {
+  width: min(860px, 100%);
+  margin: 0 auto 22px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e9eef5;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+
+.posterGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.posterCard {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.posterCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.posterThumb {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.posterThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.posterFallback {
+  padding: 10px;
+  opacity: 0.7;
+  font-size: 12px;
+}
+
+.posterText {
+  padding: 12px;
+}
+
+.posterTitle {
+  color: #e9eef5;
+  font-weight: 800;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.posterSub {
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ✅ Prevent background scroll when modal open */
+body.modalOpen {
+  overflow: hidden;
+}
+
+/* ===== Expand card modal ===== */
+.detailOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(6px);
+  z-index: 50;
+}
+
+.detailWrap {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+
+  /* ✅ Allow scrolling inside modal area */
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+
+  /* ✅ Prevent scroll chaining to background */
+  overscroll-behavior: contain;
+}
+
+.detailCard {
+  width: min(920px, 96vw);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 18, 24, 0.95);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.55);
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+
+  /* ✅ Make the card scrollable */
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+
+  /* ✅ Prevent scroll chaining */
+  overscroll-behavior: contain;
+}
+
+.detailClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  border-radius: 12px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+
+.detailTop {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 18px;
+}
+
+@media (max-width: 720px) {
+  .detailTop {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detailPosterWrap {
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.detailPoster {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detailPosterFallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  opacity: 0.7;
+}
+
+.detailInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.detailTitle {
+  margin: 4px 0 10px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.detailChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.chip {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  opacity: 0.9;
+}
+
+.detailHint {
+  opacity: 0.8;
+  line-height: 1.6;
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+
+.detailActions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.detailActionBtn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.10);
+  color: inherit;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.detailActionBtn.secondary {
+  background: rgba(255, 255, 255, 0.06);
+}

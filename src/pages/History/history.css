@@ -1,0 +1,161 @@
+.historyPage {
+  min-height: calc(100vh - 72px);
+  padding: 48px 18px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: radial-gradient(900px 500px at 50% 20%, rgba(255, 255, 255, 0.08), transparent 60%),
+    radial-gradient(700px 450px at 30% 70%, rgba(255, 255, 255, 0.05), transparent 65%),
+    #0b0f14;
+  color: #e9eef5;
+}
+
+.historyContainer {
+  width: min(980px, 100%);
+}
+
+.historyHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.historyTitle {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.historyClearBtn {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e9eef5;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.historyClearBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.historyClearBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.historyEmpty {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 18px;
+  padding: 28px;
+  text-align: center;
+}
+
+.historyEmptyText {
+  margin: 0 0 14px;
+  opacity: 0.85;
+}
+
+.historyPrimaryBtn {
+  border: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.historyGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 720px) {
+  .historyGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.historyCard {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 18px;
+  padding: 16px;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.historyCard:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.historyMetaRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.historyMetaLabel {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.historyMetaValue {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.historyChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.historyChip {
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.historyChip.muted {
+  opacity: 0.7;
+}
+
+.historyActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.historyOpenBtn,
+.historyDeleteBtn {
+  padding: 8px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e9eef5;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.historyOpenBtn:hover,
+.historyDeleteBtn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.06);
+}
